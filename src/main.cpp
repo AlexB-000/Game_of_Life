@@ -1,21 +1,32 @@
 #include <SFML/Graphics.hpp>
 
-int main()
-{
-	sf::RenderWindow window( sf::VideoMode( { 200, 200 } ), "SFML works!" );
-	sf::CircleShape shape( 100.f );
-	shape.setFillColor( sf::Color::Green );
+#include "configuration.hpp"
+#include "game.hpp"
+#include "events.hpp"
+#include "render.hpp"
 
-	while ( window.isOpen() )
-	{
-		while ( const std::optional event = window.pollEvent() )
-		{
-			if ( event->is<sf::Event::Closed>() )
-				window.close();
-		}
+int main(){
+    uint32_t max_framerate = 100;
 
-		window.clear();
-		window.draw( shape );
-		window.display();
-	}
+    auto window = sf::RenderWindow{sf::VideoMode({conf::window_size.x, conf::window_size.y}), "Game of Life", sf::Style::Close};
+    window.setFramerateLimit(max_framerate);
+    
+    Game game;
+    Render render(game);
+    
+    bool running = false;
+
+    while (window.isOpen())
+    {
+        processEvents(window, game, render, max_framerate, running);
+        
+        if (running) game.step();
+
+        // rendering
+        window.clear();
+
+        render.render(window);
+
+        window.display();
+    }
 }
