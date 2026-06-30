@@ -63,9 +63,9 @@ void processEvents(sf::Window &window, Game &game, Render &render, uint32_t &max
             sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RShift))
         {
             // if shift is pressed, increase the speed of the program
-            if (max_framerate > 995)
-                max_framerate = 995;
             max_framerate += 5;
+            if (max_framerate > conf::max_allowed_framerate)
+                max_framerate = conf::max_allowed_framerate;
             window.setFramerateLimit(max_framerate);
             std::cout << "max fps : " << max_framerate << std::endl;
         }
