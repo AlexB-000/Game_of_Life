@@ -1,7 +1,5 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include <chrono>
-#include <thread>
 #include <iostream>
 #include "configuration.hpp"
 #include "game.hpp"

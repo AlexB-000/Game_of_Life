@@ -111,10 +111,10 @@ void processEvents(sf::Window &window, Game &game, Render &render, uint32_t &max
         // check if the coordinates are within the grid bounds
         if (i >= 0 && i < conf::lines && j >= 0 && j < conf::columns)
         {
-            game.grid[i][j] = !game.grid[i][j]; // toggle between alive (1) and dead (0)
-
             if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
-                std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                game.grid[i][j] = 1;
+            else
+                game.grid[i][j] = 0;
         }
     }
 }
