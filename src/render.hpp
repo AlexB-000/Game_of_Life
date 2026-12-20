@@ -22,6 +22,7 @@ public:
     {}
 
     void render(sf::RenderWindow& window) {
+        #pragma omp parallel for
         for (int32_t i = 0; i < conf::lines; i++){
             for (int32_t j = 0; j < conf::columns; j++){
                 uint32_t idx = (i * conf::columns + j) * 6;

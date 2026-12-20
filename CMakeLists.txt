@@ -12,6 +12,8 @@ FetchContent_Declare(SFML
     SYSTEM)
 FetchContent_MakeAvailable(SFML)
 
+find_package(OpenMP)
+
 add_executable(game_of_life src/main.cpp)
 target_sources(game_of_life
 PRIVATE
@@ -19,6 +21,6 @@ PRIVATE
     src/grid.cpp
 )
 target_compile_features(game_of_life PRIVATE cxx_std_17)
-target_link_libraries(game_of_life PRIVATE SFML::Graphics)
+target_link_libraries(game_of_life PRIVATE SFML::Graphics OpenMP::OpenMP_CXX)
 target_compile_options(game_of_life PRIVATE -O3)
 
